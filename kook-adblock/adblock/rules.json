@@ -1,0 +1,92 @@
+{
+  "enabled": true,
+  "log": true,
+
+  "note": "pattern 都是正则，对 URL 的 pathname+search 做不区分大小写的匹配（不锚定）",
+
+  "fakeApiResponses": [
+    {
+      "pattern": "api/v3/ad-placement/list",
+      "body": { "code": 0, "message": "", "data": [] }
+    },
+    {
+      "pattern": "api/v3/ad/list",
+      "body": { "code": 0, "message": "", "data": { "items": [], "total": 0 } }
+    },
+    {
+      "pattern": "api/v3/promotion/(ongoing|task|console-center|first-record-popup-view|ref-code|accept-task|manual-complete-task|process-start|process-end)",
+      "body": { "code": 0, "message": "", "data": { "items": [], "tasks": [], "task": null, "code": "" } }
+    },
+    {
+      "pattern": "api/(v[0-9]+/)?(ad|ads|advert|advertise)(/|\\?)",
+      "body": { "code": 0, "message": "", "data": { "items": [], "list": [], "total": 0 } }
+    }
+  ],
+
+  "blockedHosts": [
+    "doubleclick.net",
+    "googlesyndication.com",
+    "googleadservices.com",
+    "adservice.google.com",
+    "pagead2.googlesyndication.com",
+    "ads.yahoo.com",
+    "adnxs.com",
+    "adsrvr.org",
+    "rubiconproject.com",
+    "pubmatic.com",
+    "criteo.com",
+    "criteo.net",
+    "taboola.com",
+    "outbrain.com",
+    "gdt.qq.com",
+    "e.qq.com",
+    "pgdt.gtimg.cn",
+    "pos.baidu.com",
+    "cpro.baidu.com",
+    "hm.baidu.com",
+    "cnzz.com",
+    "umeng.com",
+    "umengcloud.com",
+    "app-measurement.com",
+    "appsflyer.com",
+    "adjust.com",
+    "branch.io",
+    "kochava.com",
+    "connect.facebook.net"
+  ],
+
+  "blockMainFramePatterns": [
+    "ads?server",
+    "ad/landing",
+    "click\\.(kookapp|kookyuyin)\\.cn/"
+  ],
+
+  "hideSelectors": [
+    "#icon-server-search",
+    ".mixed-ad-carousel-wrapper",
+    ".mixed-ad-carousel",
+    ".kook-ad-image",
+    ".banner-list-container",
+    ".banner-list",
+    ".promotion-banner-section",
+    ".promotion-dialog",
+    ".promotion-header",
+    ".promotion-body",
+    ".promotion-footer",
+    "[class*=\"advert\"]",
+    "[class*=\"ad-slot\"]",
+    "[class*=\"adslot\"]",
+    "[data-ad]",
+    "[data-ad-slot]",
+    "[id^=\"ad-\"]",
+    "[id^=\"ads-\"]"
+  ],
+
+  "extraCss": "",
+
+  "autoJump": {
+    "enabled": true,
+    "windowMs": 8000,
+    "useChannelCache": true
+  }
+}
